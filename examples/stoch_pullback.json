@@ -1,0 +1,51 @@
+{
+ "name": "StochPull",
+ "symbol": "USDJPY",
+ "timeframe": "H1",
+ "direction": "both",
+ "indicators": [
+  {
+   "id": "st",
+   "type": "STOCH",
+   "k": 14,
+   "d": 3,
+   "slowing": 3
+  },
+  {
+   "id": "trend",
+   "type": "EMA",
+   "period": 100
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "st.k",
+    "op": "cross_above",
+    "b": 20
+   },
+   {
+    "a": "price.close",
+    "op": ">",
+    "b": "trend"
+   }
+  ]
+ },
+ "short": "mirror",
+ "exit": {
+  "sl": {
+   "mode": "atr",
+   "value": 1.5
+  },
+  "tp": {
+   "mode": "rr",
+   "value": 1.5
+  },
+  "breakeven": 1.0
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.1
+ }
+}

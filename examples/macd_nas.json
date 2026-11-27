@@ -1,0 +1,51 @@
+{
+ "name": "NasMomentum",
+ "symbol": "USTEC",
+ "timeframe": "H1",
+ "direction": "long",
+ "indicators": [
+  {
+   "id": "macd",
+   "type": "MACD",
+   "fast": 12,
+   "slow": 26,
+   "signal": 9
+  },
+  {
+   "id": "trend",
+   "type": "SMA",
+   "period": 200
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "macd.main",
+    "op": "cross_above",
+    "b": "macd.signal"
+   },
+   {
+    "a": "price.close",
+    "op": ">",
+    "b": "trend"
+   }
+  ]
+ },
+ "short": "mirror",
+ "exit": {
+  "sl": {
+   "mode": "percent",
+   "value": 1.0
+  },
+  "tp": {
+   "mode": "rr",
+   "value": 2
+  },
+  "friday_hour": 21
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.1
+ }
+}

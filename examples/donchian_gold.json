@@ -1,0 +1,57 @@
+{
+ "name": "GoldBreak",
+ "symbol": "XAUUSD",
+ "timeframe": "H1",
+ "direction": "both",
+ "indicators": [
+  {
+   "id": "don",
+   "type": "DONCHIAN",
+   "period": 24
+  },
+  {
+   "id": "trend",
+   "type": "EMA",
+   "period": 200
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "price.close",
+    "op": ">",
+    "b": "don.upper"
+   },
+   {
+    "a": "price.close",
+    "op": ">",
+    "b": "trend"
+   }
+  ]
+ },
+ "short": "mirror",
+ "filters": {
+  "hour_from": 8,
+  "hour_to": 20
+ },
+ "exit": {
+  "sl": {
+   "mode": "atr",
+   "value": 2
+  },
+  "tp": {
+   "mode": "rr",
+   "value": 2
+  },
+  "trail": {
+   "value": 1.5,
+   "start": 1
+  },
+  "max_bars": 48
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.01
+ }
+}

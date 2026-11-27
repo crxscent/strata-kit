@@ -1,0 +1,64 @@
+{
+ "name": "BandRevert",
+ "symbol": "EURUSD",
+ "timeframe": "M15",
+ "direction": "both",
+ "indicators": [
+  {
+   "id": "bb",
+   "type": "BANDS",
+   "period": 20,
+   "dev": 2.0
+  },
+  {
+   "id": "rsi",
+   "type": "RSI",
+   "period": 7
+  },
+  {
+   "id": "adx",
+   "type": "ADX",
+   "period": 14
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "price.close",
+    "op": "<",
+    "b": "bb.lower"
+   },
+   {
+    "a": "rsi",
+    "op": "<",
+    "b": 25
+   },
+   {
+    "a": "adx",
+    "op": "<",
+    "b": 25
+   }
+  ]
+ },
+ "short": "mirror",
+ "filters": {
+  "hour_from": 0,
+  "hour_to": 8
+ },
+ "exit": {
+  "sl": {
+   "mode": "atr",
+   "value": 1.5
+  },
+  "tp": {
+   "mode": "atr",
+   "value": 1.0
+  },
+  "max_bars": 16
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.1
+ }
+}

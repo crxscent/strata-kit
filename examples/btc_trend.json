@@ -1,0 +1,57 @@
+{
+ "name": "BtcTrend",
+ "symbol": "BTCUSD",
+ "timeframe": "H4",
+ "direction": "long",
+ "indicators": [
+  {
+   "id": "adx",
+   "type": "ADX",
+   "period": 14
+  },
+  {
+   "id": "don",
+   "type": "DONCHIAN",
+   "period": 30
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "price.close",
+    "op": ">",
+    "b": "don.upper"
+   },
+   {
+    "a": "adx",
+    "op": ">",
+    "b": 20
+   },
+   {
+    "a": "adx.plus",
+    "op": ">",
+    "b": "adx.minus"
+   }
+  ]
+ },
+ "short": "mirror",
+ "exit": {
+  "sl": {
+   "mode": "atr",
+   "value": 3
+  },
+  "tp": {
+   "mode": "none",
+   "value": 0
+  },
+  "trail": {
+   "value": 3,
+   "start": 2
+  }
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.01
+ }
+}

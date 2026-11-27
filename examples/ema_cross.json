@@ -1,0 +1,57 @@
+{
+ "name": "EmaCross",
+ "symbol": "EURUSD",
+ "timeframe": "H1",
+ "direction": "both",
+ "indicators": [
+  {
+   "id": "fast",
+   "type": "EMA",
+   "period": 20
+  },
+  {
+   "id": "slow",
+   "type": "EMA",
+   "period": 50
+  },
+  {
+   "id": "rsi",
+   "type": "RSI",
+   "period": 14
+  }
+ ],
+ "long": {
+  "mode": "all",
+  "rules": [
+   {
+    "a": "fast",
+    "op": "cross_above",
+    "b": "slow"
+   },
+   {
+    "a": "rsi",
+    "op": ">",
+    "b": 55
+   }
+  ]
+ },
+ "short": "mirror",
+ "filters": {
+  "hour_from": 7,
+  "hour_to": 20
+ },
+ "exit": {
+  "sl": {
+   "mode": "atr",
+   "value": 2
+  },
+  "tp": {
+   "mode": "rr",
+   "value": 1.5
+  }
+ },
+ "risk": {
+  "mode": "fixed",
+  "lots": 0.1
+ }
+}
