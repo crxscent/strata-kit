@@ -1,5 +1,7 @@
 # Strata Kit
 
+[![Strata MCP connector](https://glama.ai/mcp/connectors/com.stratatester/strata-trading-system-tester/badges/score.svg)](https://glama.ai/mcp/connectors/com.stratatester/strata-trading-system-tester)
+
 Tools and rules for people who build MT5 expert advisors with an AI agent (Claude Code, Cursor, Codex…), from
 [Strata](https://stratatester.com/?src=gh), a free tester for trading systems and signals.
 
